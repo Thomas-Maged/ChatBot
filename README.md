@@ -1,4 +1,4 @@
-# ChatAI
+# ChatBot
 
 A full-stack AI chatbot application that supports both **text conversations** and **AI image generation**, built with **ASP.NET Core Web API** and **Angular 17**.
 
