@@ -1,0 +1,80 @@
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🤖</span>
+        <span class="logo-text">ChatAI</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-btn active">
+        <span>💬</span> New Chat
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="clear-btn" (click)="clearChat()">
+        🗑️ Clear Chat
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main area -->
+  <main class="main-area">
+
+    <!-- Header bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <h1 class="page-title">
+          {{ activeMode() === 'text' ? 'AI Chat' : 'Image Generation' }}
+        </h1>
+      </div>
+      <app-mode-selector
+        [activeMode]="activeMode()"
+        (modeChange)="setMode($event)"
+      ></app-mode-selector>
+    </header>
+
+    <!-- Chat messages -->
+    <app-chat-window
+      [messages]="messages"
+      [isTyping]="isTyping()"
+    ></app-chat-window>
+
+    <!-- Input area -->
+    <footer class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          class="chat-input"
+          [(ngModel)]="inputText"
+          (keydown)="handleKeydown($event)"
+          [placeholder]="activeMode() === 'text'
+            ? 'Ask me anything...'
+            : 'Describe the image you want to generate...'"
+          rows="1"
+        ></textarea>
+
+        <button
+          class="send-btn"
+          (click)="send()"
+          [disabled]="!inputText.trim() || isTyping()"
+          [class.active]="inputText.trim()"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+
+      <p class="input-hint">
+        Press <kbd>Enter</kbd> to send &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> for new line
+      </p>
+    </footer>
+
+  </main>
+</div>

@@ -1,0 +1,20 @@
+<div class="chat-window" #scrollContainer>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="messages.length === 0 && !isTyping">
+    <div class="empty-icon">✨</div>
+    <h2>How can I help you today?</h2>
+    <p>Choose a mode below and start chatting</p>
+  </div>
+
+  <!-- Messages -->
+  <div class="messages-list">
+    <app-message-bubble
+      *ngFor="let msg of messages; trackBy: trackById"
+      [message]="msg"
+    ></app-message-bubble>
+
+    <app-typing-indicator *ngIf="isTyping"></app-typing-indicator>
+  </div>
+
+</div>

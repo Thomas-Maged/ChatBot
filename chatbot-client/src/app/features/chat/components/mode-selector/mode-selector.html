@@ -1,0 +1,18 @@
+<div class="mode-selector">
+  <button
+    class="mode-btn"
+    [class.active]="activeMode === 'text'"
+    (click)="select('text')"
+  >
+    <span class="mode-icon">💬</span>
+    <span>Text</span>
+  </button>
+  <button
+    class="mode-btn"
+    [class.active]="activeMode === 'image'"
+    (click)="select('image')"
+  >
+    <span class="mode-icon">🎨</span>
+    <span>Image</span>
+  </button>
+</div>

@@ -1,0 +1,42 @@
+<div class="bubble-row" [class.user-row]="isUser" [class.assistant-row]="!isUser">
+
+  <div class="avatar" [class.user-avatar]="isUser" [class.ai-avatar]="!isUser">
+    {{ initials }}
+  </div>
+
+  <div class="bubble" [class.user-bubble]="isUser" [class.assistant-bubble]="!isUser">
+
+    <!-- Image mode response -->
+    <ng-container *ngIf="message.mode === 'image' && !isUser">
+  <img
+    *ngIf="message.imageUrl"
+    [src]="message.imageUrl"
+    class="generated-image"
+    alt="Generated image"
+  />
+  <p class="image-caption" *ngIf="message.content">
+    🖼️ {{ message.content }}
+  </p>
+</ng-container>
+
+    <!-- Image mode prompt (user side) -->
+    <p *ngIf="message.mode === 'image' && isUser" class="image-prompt-label">
+      <span class="badge">🎨 Image prompt</span>
+      {{ message.content }}
+    </p>
+
+    <!-- Text mode -->
+    <div
+      *ngIf="message.mode === 'text' && !isUser"
+      class="markdown-body"
+      [innerHTML]="parsedContent"
+    ></div>
+
+    <p *ngIf="message.mode === 'text' && isUser">{{ message.content }}</p>
+
+    <span class="timestamp">
+      {{ message.timestamp | date: 'HH:mm' }}
+    </span>
+
+  </div>
+</div>

@@ -1,0 +1,49 @@
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+/* ── Design Tokens (Dark Theme) ── */
+:root {
+  --bg-primary:    #0f0f13;
+  --surface-1:     #16161d;
+  --surface-2:     #1e1e28;
+  --surface-3:     #2a2a38;
+  --border:        #2e2e3e;
+
+  --text-primary:  #e8e8f0;
+  --text-muted:    #6b6b80;
+
+  --accent:        #7c3aed;
+  --accent-hover:  #6d28d9;
+  --accent-light:  #a78bfa;
+  --accent-glow:   rgba(124, 58, 237, 0.25);
+
+  --user-avatar-bg: #0ea5e9;
+  --code-bg:       #12121a;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; }
+textarea { font-family: inherit; }
+
+app-root {
+  display: block;
+  height: 100%;
+}
